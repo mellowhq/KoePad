@@ -1,0 +1,35 @@
+# 公開はせず、Windowsで組み立てと起動チェックができるかだけを確かめる
+name: check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      VERSION: "0.0.0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Build app
+        run: |
+          python -m pip install PySide6-Essentials==6.12.1 PySide6-Addons==6.12.1 numpy sounddevice pyinstaller
+          python tests/test_echo.py
+          if ($LASTEXITCODE -ne 0) { throw "test failed" }
+          python -m PyInstaller --noconfirm --windowed --name Yamabiko --icon app/icon.ico --add-data "app/icon.ico;." --paths app app/yamabiko.pyw
+      - name: Check the built app
+        shell: pwsh
+        run: |
+          $p = Start-Process dist\Yamabiko\Yamabiko.exe -ArgumentList "--selftest" -PassThru
+          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw "selftest timed out" }
+          if ($p.ExitCode -ne 0) { throw "selftest failed: $($p.ExitCode)" }
+      - name: Build installer
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:VERSION" installer\setup.iss
