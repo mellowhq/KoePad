@@ -28,7 +28,7 @@ Name: "vbcable"; Description: "VB-CABLE も入れる（通話に声を流すの�
 [Files]
 Source: "..\dist\KoePad\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 ; VB-CABLE の配布パックは改造せずそのまま入れる（ビルド時に公式サイトから取得）
-Source: "..\vbcable\*"; Flags: dontcopy
+Source: "..\vbcable\*"; DestDir: "{tmp}\vbcable"; Flags: dontcopy recursesubdirs
 
 [Icons]
 Name: "{autoprograms}\KoePad"; Filename: "{app}\KoePad.exe"
@@ -67,9 +67,9 @@ begin
   Result := '';
   if not WizardIsTaskSelected('vbcable') then
     Exit;
-  ExtractTemporaryFiles('*');
-  if ShellExec('runas', ExpandConstant('{tmp}\VBCABLE_Setup_x64.exe'), '-i -h',
-       ExpandConstant('{tmp}'), SW_SHOW, ewWaitUntilTerminated, Code) then
+  ExtractTemporaryFiles('{tmp}\vbcable\*');
+  if ShellExec('runas', ExpandConstant('{tmp}\vbcable\VBCABLE_Setup_x64.exe'), '-i -h',
+       ExpandConstant('{tmp}\vbcable'), SW_SHOW, ewWaitUntilTerminated, Code) then
     CableAdded := True
   else
     MsgBox('VB-CABLE は入りませんでした。KoePad はこのまま入ります。' + #13#10 +
