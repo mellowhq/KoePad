@@ -13,14 +13,25 @@ DEFAULTS = {
     "gain": 100, "gain_on": False,
     "clip_volume": 80, "monitor": True,
     "sounds": [], "key_bypass": None, "key_stop": None,
+    "theme": "system", "accent": "#f06a9b", "lang": "auto", "tray": False, "tray_told": False,
+    "auto_start": False, "on_top": False, "check_updates": True, "latency": "low",
 }
 RANGES = {"pitch": (-12, 12), "delay": (50, 1000), "feedback": (0, 85), "mix": (0, 100),
           "reverb": (0, 100), "noise": (0, 100), "gain": (50, 300), "clip_volume": (0, 100)}
-KINDS = ("normal", "phone", "radio", "robot")
+CHOICES = {"kind": ("normal", "phone", "radio", "robot"), "theme": ("system", "dark", "light"),
+           "lang": ("auto", "ja", "en"), "latency": ("low", "stable")}
 
 
 def default_path():
-    return Path(os.environ.get("APPDATA") or Path.home()) / "Yamabiko" / "settings.json"
+    root = Path(os.environ.get("APPDATA") or Path.home())
+    path, old = root / "KoePad" / "settings.json", root / "Yamabiko" / "settings.json"
+    if not path.exists() and old.exists():  # 名前を変える前の設定を引き継ぐ
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(old.read_bytes())
+        except OSError:
+            return old
+    return path
 
 
 def valid_key(key):
@@ -33,8 +44,10 @@ def valid(name, value):
         return valid_key(value)
     if type(value) is not type(DEFAULTS[name]):
         return False
-    if name == "kind":
-        return value in KINDS
+    if name in CHOICES:
+        return value in CHOICES[name]
+    if name == "accent":
+        return len(value) == 7 and value[0] == "#" and all(c in "0123456789abcdefABCDEF" for c in value[1:])
     if name == "sounds":
         return all(isinstance(s, dict) and isinstance(s.get("path"), str)
                    and isinstance(s.get("name"), str) and valid_key(s.get("key")) for s in value)

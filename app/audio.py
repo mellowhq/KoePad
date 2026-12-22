@@ -35,14 +35,14 @@ def wasapi(device):
 
 
 class Stream:
-    def __init__(self, chain, player, mic, out, monitor=None, monitor_player=None):
+    def __init__(self, chain, player, mic, out, monitor=None, monitor_player=None, stable=False):
         self.chain, self.player, self.level = chain, player, 0.0
         self.monitor, self.monitor_player = None, monitor_player
         channels = (min(2, sd.query_devices(mic)["max_input_channels"]),
                     min(2, sd.query_devices(out)["max_output_channels"]))
         extra = (wasapi(mic), wasapi(out))
         error = None
-        for latency in ("low", "high"):  # 速い設定がだめな機器では、安定する設定にする
+        for latency in (("high",) if stable else ("low", "high")):  # 速い設定がだめな機器では、安定する設定にする
             try:
                 self.stream = sd.Stream(samplerate=RATE, device=(mic, out), channels=channels,
                                         dtype="float32", latency=latency,

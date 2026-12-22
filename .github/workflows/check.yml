@@ -22,11 +22,11 @@ jobs:
           python -m pip install PySide6-Essentials==6.12.1 PySide6-Addons==6.12.1 numpy sounddevice pyinstaller
           python tests/test_echo.py
           if ($LASTEXITCODE -ne 0) { throw "test failed" }
-          python -m PyInstaller --noconfirm --windowed --name Yamabiko --icon app/icon.ico --add-data "app/icon.ico;." --paths app app/yamabiko.pyw
+          python -m PyInstaller --noconfirm --windowed --name KoePad --icon app/icon.ico --add-data "app/icon.ico;." --paths app app/koepad.pyw
       - name: Check the built app
         shell: pwsh
         run: |
-          $p = Start-Process dist\Yamabiko\Yamabiko.exe -ArgumentList "--selftest" -PassThru
+          $p = Start-Process dist\KoePad\KoePad.exe -ArgumentList "--selftest" -PassThru
           if (-not $p.WaitForExit(60000)) { $p.Kill(); throw "selftest timed out" }
           if ($p.ExitCode -ne 0) { throw "selftest failed: $($p.ExitCode)" }
       - name: Build installer

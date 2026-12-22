@@ -1,22 +1,22 @@
-﻿#define AppName "Yamabiko"
+﻿#define AppName "KoePad"
 
 [Setup]
-AppId={{9883E460-4953-4F81-B305-622FDA009D98}
-AppName=やまびこ
+AppId={{AD6A3782-2D29-4536-9943-9EC5A6790753}
+AppName=KoePad
 AppVersion={#AppVersion}
 DefaultDirName={localappdata}\Programs\{#AppName}
 PrivilegesRequired=lowest
 DisableProgramGroupPage=yes
 DisableDirPage=yes
 OutputDir=..\out
-OutputBaseFilename=Yamabiko-Setup
+OutputBaseFilename=KoePad-Setup
 SetupIconFile=..\app\icon.ico
 Compression=lzma2
 SolidCompression=yes
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 CloseApplications=yes
-UninstallDisplayIcon={app}\Yamabiko.exe
+UninstallDisplayIcon={app}\KoePad.exe
 
 [Languages]
 Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl"
@@ -25,11 +25,19 @@ Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"
 
 [Files]
-Source: "..\dist\Yamabiko\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
+Source: "..\dist\KoePad\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 
 [Icons]
-Name: "{autoprograms}\やまびこ"; Filename: "{app}\Yamabiko.exe"
-Name: "{autodesktop}\やまびこ"; Filename: "{app}\Yamabiko.exe"; Tasks: desktopicon
+Name: "{autoprograms}\KoePad"; Filename: "{app}\KoePad.exe"
+Name: "{autodesktop}\KoePad"; Filename: "{app}\KoePad.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\Yamabiko.exe"; Description: "{cm:LaunchProgram,やまびこ}"; Flags: nowait postinstall
+Filename: "{app}\KoePad.exe"; Description: "{cm:LaunchProgram,KoePad}"; Flags: nowait postinstall
+
+[Code]
+// アンインストールで自動起動の登録も消す
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if CurUninstallStep = usPostUninstall then
+    RegDeleteValue(HKEY_CURRENT_USER, 'Software\Microsoft\Windows\CurrentVersion\Run', 'KoePad');
+end;

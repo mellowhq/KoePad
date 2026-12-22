@@ -1,4 +1,4 @@
-# やまびこ
+# KoePad
 
 マイクの声をリアルタイムで加工して、効果音も通話に流せる Windows 用ソフト。
 
@@ -7,9 +7,10 @@
 - エコー、響き、ノイズ消し、声量アップ
 - mp3 / mp4 などを効果音ボタンにして通話に流す
 - 一時停止・効果音のショートカットキー
+- テーマ（ダーク・ライト）、アクセントカラー、日本語・English の切り替え
 
 ## 使い方
-1. [Releases](../../releases/latest) から `Yamabiko-Setup.exe` を入れる
+1. [Releases](../../releases/latest) から `KoePad-Setup.exe` を入れる
 2. 通話やゲームで使う場合は [VB-CABLE](https://vb-audio.com/Cable/) を入れて、Discordなどのマイクを `CABLE Output` にする
 3. マイクを選んで「開始」を押す
 
