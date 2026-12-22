@@ -11,7 +11,7 @@
 
 ## 使い方
 1. [Releases](../../releases/latest) から `KoePad-Setup.exe` を入れる
-2. 通話やゲームで使う場合は [VB-CABLE](https://vb-audio.com/Cable/) を入れて、Discordなどのマイクを `CABLE Output` にする
+2. 通話やゲームで使う場合は [VB-CABLE](https://vb-audio.com/Cable/) を入れて、Discordなどのマイクを `CABLE Output` にする（インストーラーで一緒に入れられます。VB-CABLE は VB-Audio 社のドネーションウェアです: www.vb-cable.com）
 3. マイクを選んで「開始」を押す
 
 試すだけなら行き先を「自分で試聴」にする（イヤホン必須）。

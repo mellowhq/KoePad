@@ -29,6 +29,16 @@ jobs:
           $p = Start-Process dist\KoePad\KoePad.exe -ArgumentList "--selftest" -PassThru
           if (-not $p.WaitForExit(60000)) { $p.Kill(); throw "selftest timed out" }
           if ($p.ExitCode -ne 0) { throw "selftest failed: $($p.ExitCode)" }
+      - name: Get VB-CABLE
+        shell: pwsh
+        run: |
+          Invoke-WebRequest "https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack45.zip" -OutFile vbcable.zip
+          (Get-FileHash vbcable.zip -Algorithm SHA256).Hash
+          Expand-Archive vbcable.zip -DestinationPath vbcable
+          $sig = Get-AuthenticodeSignature vbcable\VBCABLE_Setup_x64.exe
+          $sig.SignerCertificate.Subject
+          if ($sig.Status -ne "Valid") { throw "VB-CABLE signature is not valid: $($sig.Status)" }
+          Get-ChildItem vbcable | Select-Object Name
       - name: Build installer
         shell: pwsh
         run: |
